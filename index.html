@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fotogram</title>
+    <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="#" aria-label="Fotogram Startseite">
+            <img src="./assets/img/logo.svg" alt="Fotogram Logo" />
+        </a>
+    </header>
+
+    <main>
+        <section class="album" aria-labelledby="album-title">
+            <h1 id="album-title">Your personal photo album</h1>
+
+            <div class="gallery">
+                <img class="photo" src="./assets/uploads/1.jpg" alt="Hochgeladenes Foto 1" />
+                <img class="photo" src="./assets/uploads/2.jpg" alt="Hochgeladenes Foto 2" />
+                <img class="photo" src="./assets/uploads/3.png" alt="Hochgeladenes Foto 3" />
+                <img class="photo" src="./assets/uploads/4.jpg" alt="Hochgeladenes Foto 4" />
+                <img class="photo" src="./assets/uploads/5.jpg" alt="Hochgeladenes Foto 5" />
+                <img class="photo" src="./assets/uploads/6.jpg" alt="Hochgeladenes Foto 6" />
+                <img class="photo" src="./assets/uploads/7.jpg" alt="Hochgeladenes Foto 7" />
+                <img class="photo" src="./assets/uploads/8.jpg" alt="Hochgeladenes Foto 8" />
+                <img class="photo" src="./assets/uploads/9.jpg" alt="Hochgeladenes Foto 9" />
+                <img class="photo" src="./assets/uploads/10.jpg" alt="Hochgeladenes Foto 10" />
+                <img class="photo" src="./assets/uploads/11.jpg" alt="Hochgeladenes Foto 11" />
+                <img class="photo" src="./assets/uploads/12.jpg" alt="Hochgeladenes Foto 12" />
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <img class="footer-da-logo" src="./assets/img/dalogo.svg" alt="Developer Akademie Icon" />
+            <img class="footer-da-text" src="./assets/img/datext.svg" alt="Developer Akademie" />
+        </div>
+        <p class="copyright">© 2023 Developer Akademie GmbH</p>
+    </footer>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Foto Vorschau">
+        <div class="overlay-card">
+            <div class="overlay-header">
+                <span class="overlay-title" id="overlay-title"></span>
+                <button class="overlay-close" id="overlay-close" aria-label="Overlay schließen"></button>
+            </div>
+            <img class="overlay-image" id="overlay-image" src="" alt="" />
+            <div class="overlay-controls">
+                <button class="overlay-btn" id="overlay-prev" aria-label="Vorheriges Foto"></button>
+                <span class="overlay-counter" id="overlay-counter"></span>
+                <button class="overlay-btn" id="overlay-next" aria-label="Nächstes Foto"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

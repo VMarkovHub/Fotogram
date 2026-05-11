@@ -1,0 +1,339 @@
+@font-face {
+    font-display: swap;
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 400;
+    src: url('./assets/fonts/figtree-v9-latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 600;
+    src: url('./assets/fonts/figtree-v9-latin-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 700;
+    src: url('./assets/fonts/figtree-v9-latin-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 800;
+    src: url('./assets/fonts/figtree-v9-latin-800.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 900;
+    src: url('./assets/fonts/figtree-v9-latin-900.woff2') format('woff2');
+}
+
+:root {
+    --header-bg: rgba(9, 33, 42, 1);
+    --body-bg: rgba(6, 23, 30, 1);
+    --footer-bg: rgba(9, 33, 42, 1);
+    --text: #f5fbff;
+    --muted: rgba(245, 251, 255, 0.62);
+    --card-border: rgba(0, 151, 192, 0.38);
+    --max-content-width: 1170px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    background: var(--body-bg);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--body-bg);
+    color: var(--text);
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 81px;
+    padding: 20px 140px;
+    background: var(--header-bg);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    display: block;
+    width: 164px;
+    height: auto;
+}
+
+main {
+    display: grid;
+    flex: 1;
+    place-items: start center;
+    padding: clamp(7.6rem, 17vh, 8.25rem) clamp(1rem, 5vw, 4rem) 4rem;
+}
+
+.album {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, var(--max-content-width));
+}
+
+h1 {
+    max-width: 100%;
+    margin-bottom: clamp(3.75rem, 6vw, 4.1rem);
+    font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.photo:hover {
+    opacity: 0.85;
+    border-color: rgba(107, 193, 225, 1);
+}
+
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid rgba(245, 251, 255, 0.12);
+    background: var(--footer-bg);
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-da-logo {
+    width: 37.53px;
+    height: 30.55px;
+}
+
+.footer-da-text {
+    width: 86.41px;
+    height: 32px;
+}
+
+.copyright {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.78);
+}
+
+.overlay.is-open {
+    display: flex;
+}
+
+.overlay-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: min(90vw, 688px);
+    padding: 28px 32px;
+    border-radius: 40px;
+    background: rgba(9, 33, 42, 1);
+}
+
+.overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.overlay-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.overlay-close {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent url('./assets/icons/close.png') center / 13px 13px no-repeat;
+    cursor: pointer;
+    outline: none;
+}
+
+.overlay-close:hover {
+    background: url('./assets/icons/hoverclose.png') center / 32px 32px no-repeat;
+}
+
+.overlay-close:active {
+    background: url('./assets/icons/closepressing.png') center / 32px 32px no-repeat;
+}
+
+.overlay-image {
+    display: block;
+    flex-shrink: 0;
+    width: 100%;
+    height: 370px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.overlay-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.overlay-btn {
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: 50%;
+    background: transparent url('./assets/icons/Property1.png') center / contain no-repeat;
+    cursor: pointer;
+    transition: background-image 0s;
+}
+
+.overlay-btn:hover {
+    background-image: url('./assets/icons/Property2.png');
+}
+
+#overlay-prev {
+    transform: scaleX(-1);
+}
+
+.overlay-counter {
+    min-width: 40px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text);
+}
+
+@media (max-width: 1100px) {
+    .gallery {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+
+    .photo {
+        height: 160px;
+    }
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        justify-content: center;
+        min-height: 81px;
+        padding: 20px 24px;
+    }
+
+    main {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .album {
+        align-items: flex-start;
+    }
+
+    h1 {
+        text-align: left;
+        margin-bottom: 1.5rem;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .photo {
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 12px;
+    }
+
+    .site-footer {
+        min-height: unset;
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.625rem;
+    }
+}
